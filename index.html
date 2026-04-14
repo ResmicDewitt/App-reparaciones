@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyPhone - Formulario de Envío</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #f8fafc; }
+        .step-content { display: none; }
+        .step-content.active { display: block; }
+        
+        .option-card { border-width: 2px; transition: all 0.2s; cursor: pointer; background: white; }
+        .option-card.selected { 
+            border-color: #3b82f6 !important; 
+            background-color: #eff6ff !important;
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.1);
+        }
+
+        .progress-circle { 
+            width: 40px; height: 40px; 
+            display: flex; align-items: center; justify-content: center; 
+            border-radius: 50%; border: 2px solid #e2e8f0; 
+            background: white; color: #94a3b8; 
+            transition: all 0.3s; font-weight: bold;
+        }
+        .progress-circle.active { border-color: #3b82f6; color: #3b82f6; }
+        .progress-circle.completed { background-color: #10b981; border-color: #10b981; color: white; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center p-6">
+
+    <div class="flex items-center space-x-4 mb-10">
+        <div class="flex flex-col items-center">
+            <div id="circ-0" class="progress-circle active">1</div>
+            <span class="text-[10px] mt-1 font-bold text-gray-400">Datos</span>
+        </div>
+        <div class="h-[2px] w-8 bg-gray-200 mb-4"></div>
+        <div class="flex flex-col items-center">
+            <div id="circ-1" class="progress-circle">2</div>
+            <span class="text-[10px] mt-1 font-bold text-gray-400">Equipo</span>
+        </div>
+        <div class="h-[2px] w-8 bg-gray-200 mb-4"></div>
+        <div class="flex flex-col items-center">
+            <div id="circ-2" class="progress-circle">3</div>
+            <span class="text-[10px] mt-1 font-bold text-gray-400">Detalles</span>
+        </div>
+        <div class="h-[2px] w-8 bg-gray-200 mb-4"></div>
+        <div class="flex flex-col items-center">
+            <div id="circ-3" class="progress-circle">4</div>
+            <span class="text-[10px] mt-1 font-bold text-gray-400">Falla</span>
+        </div>
+        <div class="h-[2px] w-8 bg-gray-200 mb-4"></div>
+        <div class="flex flex-col items-center">
+            <div id="circ-4" class="progress-circle">5</div>
+            <span class="text-[10px] mt-1 font-bold text-gray-400">Etiqueta</span>
+        </div>
+    </div>
+
+    <form id="repair-form" class="w-full max-w-2xl bg-white p-10 rounded-3xl shadow-sm border border-gray-100">
+        
+        <div class="step-content active">
+            <h2 class="text-2xl font-bold text-gray-800 text-center mb-6">Tus datos de contacto</h2>
+            <div class="space-y-4">
+                <input type="text" name="userName" placeholder="Nombre completo" class="w-full p-4 bg-gray-50 border border-gray-200 rounded-xl outline-none focus:border-blue-400" required>
+                <div class="grid grid-cols-2 gap-4">
+                    <input type="email" name="userEmail" placeholder="Correo electrónico" class="p-4 bg-gray-50 border border-gray-200 rounded-xl outline-none focus:border-blue-400" required>
+                    <input type="tel" name="userPhone" placeholder="Teléfono" class="p-4 bg-gray-50 border border-gray-200 rounded-xl outline-none focus:border-blue-400" required>
+                </div>
+                <input type="text" name="address" placeholder="Calle, Número y Colonia" class="w-full p-4 bg-gray-50 border border-gray-200 rounded-xl outline-none focus:border-blue-400" required>
+                <div class="grid grid-cols-2 gap-4">
+                    <input type="text" name="city" placeholder="Ciudad / Estado" class="p-4 bg-gray-50 border border-gray-200 rounded-xl outline-none focus:border-blue-400" required>
+                    <input type="text" name="zip" placeholder="Código Postal" class="p-4 bg-gray-50 border border-gray-200 rounded-xl outline-none focus:border-blue-400" required>
+                </div>
+            </div>
+        </div>
+
+        <div class="step-content">
+            <h2 class="text-2xl font-bold text-gray-800 text-center mb-6">¿Qué dispositivo repararás?</h2>
+            <div class="grid grid-cols-2 gap-4">
+                <div class="option-card border-gray-100 border-2 p-4 rounded-2xl flex items-center space-x-4" onclick="selectDevice(this, 'Celular')">
+                    <div class="text-2xl">📱</div>
+                    <div><p class="font-bold">Celular</p></div>
+                    <input type="radio" name="device" value="Celular" class="hidden">
+                </div>
+                <div class="option-card border-gray-100 border-2 p-4 rounded-2xl flex items-center space-x-4" onclick="selectDevice(this, 'Laptop')">
+                    <div class="text-2xl">💻</div>
+                    <div><p class="font-bold">Laptop</p></div>
+                    <input type="radio" name="device" value="Laptop" class="hidden">
+                </div>
+                <div class="option-card border-gray-100 border-2 p-4 rounded-2xl flex items-center space-x-4" onclick="selectDevice(this, 'PC')">
+                    <div class="text-2xl">🖥️</div>
+                    <div><p class="font-bold">PC Escritorio</p></div>
+                    <input type="radio" name="device" value="PC" class="hidden">
+                </div>
+                <div class="option-card border-gray-100 border-2 p-4 rounded-2xl flex items-center space-x-4" onclick="selectDevice(this, 'GPU')">
+                    <div class="text-2xl">⚡</div>
+                    <div><p class="font-bold">Tarjeta Gráfica</p></div>
+                    <input type="radio" name="device" value="GPU" class="hidden">
+                </div>
+            </div>
+        </div>
+
+        <div class="step-content">
+            <h2 class="text-2xl font-bold text-gray-800 text-center mb-6">Detalles del equipo</h2>
+            <div class="space-y-4">
+                <input type="text" name="brand" placeholder="Marca (Ej: Apple, ASUS)" class="w-full p-4 bg-gray-50 border rounded-xl outline-none">
+                <input type="text" name="model" placeholder="Modelo (Ej: iPhone 15)" class="w-full p-4 bg-gray-50 border rounded-xl outline-none">
+            </div>
+        </div>
+
+        <div class="step-content">
+            <h2 class="text-2xl font-bold text-gray-800 text-center mb-6">Descripción del problema</h2>
+            <textarea name="issue" class="w-full p-4 bg-gray-50 border rounded-2xl h-40 outline-none focus:border-blue-400" placeholder="Describe la falla técnica..."></textarea>
+        </div>
+
+        <div class="step-content text-center">
+            <h2 class="text-2xl font-bold text-gray-800 mb-4">¡Todo listo!</h2>
+            <p class="text-gray-500">Al confirmar, registraremos tu orden y se descargará tu etiqueta de envío para MyPhone.</p>
+            <div class="mt-6 p-6 bg-blue-50 rounded-2xl inline-block">🏷️</div>
+        </div>
+
+        <div class="mt-10 flex justify-between">
+            <button type="button" id="prevBtn" class="text-gray-400 font-bold hover:text-gray-600 invisible">← Atrás</button>
+            <button type="button" id="nextBtn" class="bg-blue-400 text-white px-10 py-4 rounded-2xl font-bold shadow-lg shadow-blue-100 transition">Siguiente →</button>
+        </div>
+    </form>
+
+    <div id="shipping-label" class="fixed -top-[3000px] left-0 bg-white w-[500px] p-8 border-4 border-black font-mono text-black">
+        <div class="flex justify-between border-b-4 border-black pb-4 mb-4">
+            <h1 class="text-3xl font-black italic">MYPHONE</h1>
+            <p class="text-xl font-bold">GUÍA: <span id="lbl-id"></span></p>
+        </div>
+        <div class="grid grid-cols-2 gap-4 mb-6">
+            <div>
+                <p class="text-[10px] font-bold underline">REMITENTE:</p>
+                <p id="lbl-name" class="text-sm font-bold uppercase"></p>
+                <p id="lbl-address" class="text-[11px]"></p>
+            </div>
+            <div class="pl-2 border-l-2 border-black">
+                <p class="text-[10px] font-bold underline">DESTINO:</p>
+                <p class="text-sm font-bold">MYPHONE</p>
+                <p class="text-[11px]">Ascención, 50450</p>
+                <p class="text-[11px]">Atlacomulco de Fabela, Méx.</p>
+            </div>
+        </div>
+        <div class="bg-black text-white p-4 text-center">
+            <p id="lbl-device" class="text-lg font-bold uppercase"></p>
+        </div>
+        <div class="mt-6 flex justify-center">
+            <div class="h-12 w-full bg-slate-100 flex items-end justify-center space-x-1 p-2">
+                <div class="w-1 h-full bg-black"></div><div class="w-2 h-full bg-black"></div><div class="w-1 h-full bg-black"></div><div class="w-4 h-full bg-black"></div><div class="w-1 h-full bg-black"></div><div class="w-1 h-full bg-black"></div><div class="w-3 h-full bg-black"></div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+        import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyAoTz-ASs25CyiS1ZS8sR25Cj6lMgB2adc",
+            authDomain: "app-reparaciones-c2c82.firebaseapp.com",
+            projectId: "app-reparaciones-c2c82",
+            storageBucket: "app-reparaciones-c2c82.firebasestorage.app",
+            messagingSenderId: "1009468652744",
+            appId: "1:1009468652744:web:1b8d6632d4c928feb739fd",
+            measurementId: "G-0PMJF93T95"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        // Variables de navegación
+        const steps = document.querySelectorAll('.step-content');
+        const circles = [0,1,2,3,4].map(i => document.getElementById(`circ-${i}`));
+        const nextBtn = document.getElementById('nextBtn');
+        const prevBtn = document.getElementById('prevBtn');
+        let currentStep = 0;
+
+        // Función para seleccionar dispositivo
+        window.selectDevice = (element, value) => {
+            document.querySelectorAll('.option-card').forEach(c => c.classList.remove('selected'));
+            element.classList.add('selected');
+            element.querySelector('input').checked = true;
+        };
+
+        function updateProgress() {
+            // Actualizar visibilidad de pasos
+            steps.forEach((s, i) => s.classList.toggle('active', i === currentStep));
+            
+            // Actualizar círculos
+            circles.forEach((circ, i) => {
+                circ.classList.remove('active', 'completed');
+                circ.innerHTML = i + 1;
+                
+                if (i < currentStep) {
+                    circ.classList.add('completed');
+                    circ.innerHTML = "✓";
+                } else if (i === currentStep) {
+                    circ.classList.add('active');
+                }
+            });
+
+            // Botones
+            prevBtn.style.visibility = currentStep === 0 ? 'hidden' : 'visible';
+            nextBtn.innerText = currentStep === steps.length - 1 ? 'Finalizar y Descargar' : 'Siguiente →';
+            nextBtn.className = currentStep === steps.length - 1 
+                ? "bg-green-500 text-white px-10 py-4 rounded-2xl font-bold shadow-lg" 
+                : "bg-blue-400 text-white px-10 py-4 rounded-2xl font-bold shadow-lg";
+        }
+
+        nextBtn.addEventListener('click', async () => {
+            if (currentStep < steps.length - 1) {
+                currentStep++;
+                updateProgress();
+            } else {
+                // PROCESO FINAL
+                const form = document.getElementById('repair-form');
+                const formData = new FormData(form);
+                const data = Object.fromEntries(formData.entries());
+                const orderId = Math.floor(100000 + Math.random() * 900000);
+                
+                nextBtn.disabled = true;
+                nextBtn.innerText = "Guardando...";
+
+                try {
+                    // Guardar en Firestore
+                    await addDoc(collection(db, "reparaciones"), {
+                        ...data,
+                        orderId: orderId,
+                        fecha: serverTimestamp(),
+                        estatus: "Recibido"
+                    });
+
+                    // Llenar etiqueta
+                    document.getElementById('lbl-id').innerText = orderId;
+                    document.getElementById('lbl-name').innerText = data.userName;
+                    document.getElementById('lbl-address').innerText = `${data.address}, ${data.city}`;
+                    document.getElementById('lbl-device').innerText = `${data.device} - ${data.brand}`;
+
+                    // Generar Imagen
+                    const label = document.getElementById('shipping-label');
+                    html2canvas(label, { scale: 3 }).then(canvas => {
+                        const link = document.createElement('a');
+                        link.download = `Guia_MyPhone_${orderId}.png`;
+                        link.href = canvas.toDataURL();
+                        link.click();
+                        alert("¡Orden registrada! Etiqueta descargada.");
+                        location.reload();
+                    });
+
+                } catch (error) {
+                    console.error("Error Firebase:", error);
+                    alert("Error al guardar en la nube.");
+                    nextBtn.disabled = false;
+                }
+            }
+        });
+
+        prevBtn.addEventListener('click', () => {
+            if (currentStep > 0) {
+                currentStep--;
+                updateProgress();
+            }
+        });
+    </script>
+</body>
+</html>
